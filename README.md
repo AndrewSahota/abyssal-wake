@@ -1,44 +1,34 @@
-# Kraken Seas
+# Abyssal Wake (Kraken Seas)
 
-> **Status: Archived / Experimental** — This repository is preserved as a public archive and is no longer actively developed.
+> **Archived / Experimental:** I'm no longer actively working on this project and am sharing it as a public code archive. I've moved on to building a new game from scratch with a cleaner architecture.
 
-Kraken Seas is a cooperative multiplayer naval adventure and combat game written in Luau for Roblox. Players crew ships across an 8-island voxel-SDF archipelago, take on quests and encounters, trade and upgrade gear, and fight the Kraken together.
+A cooperative multiplayer naval adventure and combat game written in Luau for Roblox. Players crew ships together across an 8-island voxel-SDF archipelago, take on quests and pirate encounters, upgrade gear, and fight a multi-phase Kraken boss.
 
-## What's Inside
+## What was fun / interesting to build
 
-- **8-island voxel-SDF archipelago** (`src/server/IslandService/`): Procedural archipelago layout, island kits, and NPC builders.
-- **Custom boat physics & shipbuilding** (`src/server/BoatService/`): Hull building and server-authoritative vessel handling.
-- **Cooperative gameplay systems** (`src/server/`): Crew management, crew quests, dialogue, economy, museum, trading, analytics, live ops, combat, and Kraken encounters.
-- **Client controllers & UI** (`src/client/`): Atmosphere, camera, combat, compass, crew HUD, dialogue, shop views, VFX, and a shared `UiKit`.
-- **Shared modules & tests** (`src/shared/`, `src/tests/`): Shared game logic and headless Lune/TestEZ unit test suites (310+ tests).
-- **Tooling & scripts** (`tools/`, `scripts/`): `LedgerSim.luau` simulation tool and `build_assets_bundle.luau` asset bundler.
+Most Roblox projects live entirely inside Roblox Studio with no version control or tests. For this project, I wanted to see how far a real external engineering workflow could go on Roblox:
 
-## Toolchain
+- **8-island voxel-SDF archipelago** (`src/server/IslandService/`): procedural island layouts, kits, and NPC builders.
+- **Server-authoritative boat physics** (`src/server/BoatService/`): custom buoyancy, steering, and hull building.
+- **Multiplayer gameplay loops** (`src/server/`): crew management, quests, dialogue, trading, combat, Schema v3 profile migrations, and Kraken boss encounters.
+- **Headless CI without Roblox Studio**: a Lune + TestEZ test harness running **310+ unit tests** in GitHub Actions (`.github/workflows/ci.yml`), alongside Rojo, Selene linting, and StyLua formatting.
 
-Pinned via [Aftman](https://github.com/LPGhatguy/aftman) in [`aftman.toml`](aftman.toml):
+## Toolchain & quick start
 
-- **Rojo** `7.5.1` — project sync and place builds (`default.project.json`)
-- **Lune** `0.11.1` — headless Luau runtime for CI and unit tests
-- **Selene** `0.28.0` — Luau linting (`selene.toml`, `roblox.yml`)
-- **StyLua** `2.1.0` — Luau formatting (`.stylua.toml`)
-- **Wally** `0.3.2` — package management (`wally.toml`)
-
-CI runs in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
-
-## Getting Started
+CLI tools are pinned in [`aftman.toml`](aftman.toml) (Rojo, Lune, Selene, StyLua, Wally):
 
 ```bash
-# Install pinned CLI tools
+# Install pinned tools
 aftman install
 
-# Build the place file with Rojo
+# Build the Roblox place file
 rojo build -o kraken-seas.rbxlx
 
-# Lint and check formatting
+# Run linter and formatter checks
 selene src
 stylua --check src
 ```
 
-## Notes
+## Archive note
 
-This archive contains only the game source code, assets, build/simulation scripts, toolchain configuration, and CI workflow. Internal design documents, local agent configs, and generated place files (`.rbxlx`) are excluded.
+This public snapshot includes the game source (`src/`), assets, build/simulation scripts (`tools/`, `scripts/`), toolchain configs, and CI workflow. Internal scratch notes and generated `.rbxlx` binaries are omitted.
