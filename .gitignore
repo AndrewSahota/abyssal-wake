@@ -1,0 +1,12 @@
+.env
+.env.*
+sourcemap.json
+*.rbxlx
+*.rbxl
+aftman/
+.agents/
+.cursor/
+archive/
+Packages/
+DevPackages/
+build-check.rbxlx

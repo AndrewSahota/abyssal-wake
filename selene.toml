@@ -1,0 +1,11 @@
+# Selene luau linter config — docs: https://kampfkarren.github.io/selene/
+# std "roblox" resolves to roblox.yml next to this file; that file has the
+# TestEZ globals (describe/it/expect/...) merged in, so spec files under
+# src/tests lint cleanly without needing a separate testez.yml.
+std = "roblox"
+
+# Vendored third-party code (roblox/testez, Apache-2.0) — not linted.
+exclude = ["src/tests/vendor/TestEZ/**"]
+
+[lints]
+# add project-specific lint overrides here

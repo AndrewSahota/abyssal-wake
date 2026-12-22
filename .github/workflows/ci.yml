@@ -1,0 +1,47 @@
+# Kraken Seas CI gates: format check, lint, build, tests.
+# Tool versions are pinned in aftman.toml at the repo root and installed by setup-aftman.
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # manual runs via `gh workflow run gates` / Actions page (C-28)
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      # Check out the repository (includes aftman.toml and root config files).
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Trust and install the tools pinned in aftman.toml (rojo, stylua, selene, wally, lune) onto PATH.
+      - name: Install toolchain (aftman)
+        uses: ok-nick/setup-aftman@v0.4.2
+
+      # Fail if any Lua/Luau source is not formatted per .stylua.toml.
+      - name: Format check (stylua)
+        run: stylua --check src
+
+      # Lint the source with selene (config: selene.toml at the repo root).
+      - name: Lint (selene)
+        run: selene src
+
+      # Compile the Rojo project to catch structural/build errors.
+      # rojo build requires an explicit --output (or --plugin) target.
+      - name: Build (rojo)
+        run: rojo build default.project.json -o kraken-seas.rbxlx
+
+      # Upload the compiled place artifact so developers/reviewers can test PR builds directly in Studio
+      - name: Upload place artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kraken-seas-place
+          path: kraken-seas.rbxlx
+          if-no-files-found: error
+          retention-days: 7
+
+      # Run the Luau test suite via lune.
+      - name: Tests (lune)
+        run: lune run src/tests/run.luau
